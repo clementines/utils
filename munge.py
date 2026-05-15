@@ -12,3 +12,5 @@ plt.ylabel('Price')
 plt.legend(loc=0)
 
 print(prices)
+
+print(prices.describe())
