@@ -155,6 +155,7 @@ cython_debug/
 # Project data and generated artifacts
 data/raw/*
 !data/raw/.gitkeep
+!data/raw/saas_customers.csv
 data/interim/*
 !data/interim/.gitkeep
 data/processed/*

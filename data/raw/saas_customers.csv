@@ -1,0 +1,5 @@
+account_id,company,email,plan,arr
+A-001,  Acme Health  ,  alice@acme.com  ,Growth,120000
+A-002,Northwind SaaS,bob@northwind.io  ,Enterprise,480000
+A-003,  Contoso Labs,  cara@contoso.io,Starter,36000
+A-004,  Fabrikam  ,dan@fabrikam.com,Growth,96000

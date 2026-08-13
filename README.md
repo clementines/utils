@@ -12,11 +12,21 @@ pip install -e ".[dev]"
 
 ## Run a pipeline
 
+Synthetic prices (finance demo):
+
 ```bash
 pipeline run --config configs/clients/saas_demo.yaml
 ```
 
-This runs the refactored synthetic price demo (formerly `munge.py`), writes parquet output to `data/processed/`, and saves a chart to `reports/`.
+Writes parquet to `data/processed/` and a chart to `reports/`.
+
+CSV cleaning (SaaS customers):
+
+```bash
+pipeline run --config configs/clients/saas_customers.yaml
+```
+
+Reads `data/raw/saas_customers.csv`, strips whitespace from text columns, and writes `data/processed/saas_customers_clean.csv`.
 
 ## Serve reports
 
