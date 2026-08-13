@@ -1,0 +1,18 @@
+client: demo
+description: Synthetic price series demo (refactored from munge.py)
+
+synthetic:
+  seed: 42
+  n_obs: 100
+  mean: 1.0
+  std: 0.03
+
+steps:
+  - finance.generate_synthetic_prices
+  - core.summarize
+  - io.write_output
+  - viz.plot_prices
+
+output:
+  path: data/processed/synthetic_prices.parquet
+  plot_path: reports/synthetic_prices.png

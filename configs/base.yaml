@@ -1,0 +1,11 @@
+client: base
+description: Shared defaults for consulting pipeline configs
+
+synthetic:
+  seed: 42
+  n_obs: 100
+  mean: 1.0
+  std: 0.03
+
+output:
+  path: data/processed/output.parquet
