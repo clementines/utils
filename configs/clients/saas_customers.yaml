@@ -1,0 +1,15 @@
+client: saas_demo
+description: Clean a messy SaaS customer CSV (whitespace in text columns)
+
+inputs:
+  customers:
+    path: data/raw/saas_customers.csv
+
+steps:
+  - io.read_csv
+  - core.clean_strings
+  - core.summarize
+  - io.write_output
+
+output:
+  path: data/processed/saas_customers_clean.csv

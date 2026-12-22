@@ -1,19 +1,8 @@
-# EASY SERVE of HTML and CSS
-# python -m http.server --directory ../web2/
+"""Deprecated: use `pipeline serve --directory reports` instead."""
 
-import http.server
-import socketserver
-import os
-# import functools
+from pathlib import Path
 
-PORT = 8000
-web_dir = '../web2/'
+from consulting_pipeline.cli import serve_directory
 
-os.chdir(web_dir)
-cwd = os.getcwd()
-
-Handler = http.server.SimpleHTTPRequestHandler
-with socketserver.TCPServer(("", PORT), Handler) as httpd:
-    print("serving at port", PORT)
-    print("serving contents of", cwd)
-    httpd.serve_forever()
+if __name__ == "__main__":
+    serve_directory(Path(__file__).parent / "reports")

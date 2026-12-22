@@ -1,16 +1,9 @@
-import numpy as np
-import pandas as pd
-import matplotlib.pyplot as plt
+"""Deprecated: use `pipeline run --config configs/clients/saas_demo.yaml` instead."""
 
-returns = pd.DataFrame(np.random.normal(1.0, 0.03, (100)))
-prices = returns.cumprod()
+from pathlib import Path
 
-prices.plot()
-plt.title('Randomly-Generated Prices')
-plt.xlabel('Time')
-plt.ylabel('Price')
-plt.legend(loc=0)
+from consulting_pipeline.pipeline.runner import load_config, run_pipeline
 
-print(prices)
-
-print(prices.describe())
+if __name__ == "__main__":
+    config_path = Path(__file__).parent / "configs/clients/saas_demo.yaml"
+    run_pipeline(load_config(config_path))
