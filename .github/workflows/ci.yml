@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        install: [locked, latest]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install pinned versions
+        if: matrix.install == 'locked'
+        run: |
+          pip install -r requirements-lock.txt
+          pip install -e . --no-deps
+
+      - name: Install latest compatible versions
+        if: matrix.install == 'latest'
+        run: pip install -e ".[dev]"
+
+      - name: Lint
+        run: ruff check src scripts tests
+
+      - name: Unit tests and end-to-end run of every script on the sample data
+        run: pytest -q

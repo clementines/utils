@@ -164,6 +164,7 @@ data/reference/*
 !data/reference/.gitkeep
 reports/*
 !reports/.gitkeep
+outputs/
 logs/
 
 # PyCharm
