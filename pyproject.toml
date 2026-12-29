@@ -1,7 +1,7 @@
 [project]
 name = "consulting-pipeline"
 version = "0.1.0"
-description = "Reusable data cleaning pipelines for consulting engagements"
+description = "Clean daily prices, fit linear, logistic, and GLM models, and publish Bokeh reports"
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = [
